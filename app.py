@@ -9,9 +9,10 @@ HEIGHT = 4 # height of the produced image in triangles
 WIDTH = 9 # as above
 SPACING_X = 1/math.cos(60*math.pi/180) # trigonomic functions for hypotenuse; conversion of 60 degrees to radiant
 SPACING_Y = 1
-CANVAS_WIDTH = WIDTH*TRI_HEIGHT/math.sqrt(3)+(WIDTH-1)*SPACING_X # the width of all half trangles, as there are stuck next to each other, so that only half of it adds to the width PLUS the number of triangles divided by cosine of 60° which represents the spacing between two
-CANVAS_HEIGHT = HEIGHT*TRI_HEIGHT+(HEIGHT-1)*1 # the height of all triangles PLUS the spacing between all of them apart from the last
-ORIENTATION = True # initialize variable, that flips the orientation of the triangles
+CANVAS_WIDTH = WIDTH*TRI_HEIGHT/math.sqrt(3)+(WIDTH-1)*SPACING_X + TRI_WIDTH # the width of all half trangles, as there are stuck next to each other, so that only half of it adds to the width PLUS the number of triangles divided by cosine of 60° which represents the spacing between two PLUS one tile to get some distance
+CANVAS_HEIGHT = HEIGHT*TRI_HEIGHT+(HEIGHT-1)*1  + TRI_HEIGHT# the height of all triangles PLUS the spacing between all of them apart from the last PLUS one triangle to get some more space
+ORIENTATION = True # initialize variable, that flips the orientation of the triangles per triangle
+ORIENTATION_START = True # toggle orientation per line
 triangles = [] # list to store the Polygons
 
 colors = [  "#ec1b47", # cvjm-rot would normally be e40038, but in the styleguide it is printed as this, so this code uses those colors, the document contains
@@ -44,12 +45,16 @@ def build_triangle(x:float, y:float, upfacing:bool): # coordinates of the point 
 
 for i in range(HEIGHT): # lines
     x = CANVAS_WIDTH + 0.5 * TRI_WIDTH # put on the right side of the canvas and shift it half a triangle beyond, so that the triangle is not fully visible
-    y = CANVAS_HEIGHT-TRI_HEIGHT-i*(TRI_HEIGHT+2.5*SPACING_Y) # align at the bottom and then lift it up with every iteration. BTW: don't ask why 2.5 - just a magic number that worked fine while trial-and-erroring
-    cols = WIDTH-i//HEIGHT # NOT RIGHT, JUST TO MAKE THE CODE WORK. Challenge: Draw less tiles per row
+    y = CANVAS_HEIGHT-TRI_HEIGHT-i*(TRI_HEIGHT+2.5*SPACING_Y) # align at the bottom and then lift it up with every iteration. BTW: don't ask why 2.5 - just a magic number that worked surprisingly fine while trial-and-erroring
+    cols = WIDTH-i*HEIGHT+randint(0,i) # draw less tiles in higher rows
+    ORIENTATION = ORIENTATION_START
+    if cols<=0: # at least one tile in the highest cell
+        cols = 1
     for j in range(cols): # columns
        triangles.append(build_triangle(x, y if ORIENTATION else y-0.5*SPACING_Y, ORIENTATION))
        ORIENTATION = not ORIENTATION
        x-= 0.5*TRI_WIDTH+SPACING_X
+    ORIENTATION_START = not ORIENTATION_START
 
 
 canvas = svg.SVG(
