@@ -41,10 +41,11 @@ def build_triangle(x:float, y:float, upfacing:bool): # coordinates of the point 
     return tri
 
 
-x = CANVAS_WIDTH+0.5*TRI_WIDTH
-y = CANVAS_HEIGHT-TRI_HEIGHT
+
 for i in range(HEIGHT): # lines
-    cols = WIDTH*2 # NOT RIGHT, JUST TO MAKE THE CODE WORK. Challenge: Draw less tiles per row
+    x = CANVAS_WIDTH + 0.5 * TRI_WIDTH # put on the right side of the canvas and shift it half a triangle beyond, so that the triangle is not fully visible
+    y = CANVAS_HEIGHT-TRI_HEIGHT-i*(TRI_HEIGHT+2.5*SPACING_Y) # align at the bottom and then lift it up with every iteration. BTW: don't ask why 2.5 - just a magic number that worked fine while trial-and-erroring
+    cols = WIDTH-i//HEIGHT # NOT RIGHT, JUST TO MAKE THE CODE WORK. Challenge: Draw less tiles per row
     for j in range(cols): # columns
        triangles.append(build_triangle(x, y if ORIENTATION else y-0.5*SPACING_Y, ORIENTATION))
        ORIENTATION = not ORIENTATION
