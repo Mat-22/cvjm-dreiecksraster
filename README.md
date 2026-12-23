@@ -8,7 +8,7 @@ Die zur Zeit der Veröffentlichung des Codes geltenden Styleguides finden sich [
 `svg.py`
 
 # Beispielbild
-![](/home/mb/git/cvjm-dreiecksraster/dreieckraster.png)
+![](/dreieckraster.png)
 
 # Verwendung
 + Ggf. HEIGHT und WIDTH anpassen zu den Maßen, die du brauchst
